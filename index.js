@@ -4,7 +4,7 @@ const port = 3000
 
 app.get('/', (req, res) => {
   res.send(`
-    <h1> hello world deployed by gitaction-dockerhud-ec2 instance</h1>
+    <h1> hello world deployed by gitaction-dockerhud-ec2 instance.</h1>
     
   `)
 })
