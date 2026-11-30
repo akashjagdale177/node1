@@ -1,201 +1,213 @@
-```javascript
+
 const express = require('express');
 const app = express();
 const port = 3000;
 
 app.get('/', (req, res) => {
   res.send(`
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Node.js CI/CD Deployment</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node1 CI/CD Dashboard</title>
 
-      <style>
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-          font-family: Arial, Helvetica, sans-serif;
-          background: #f4f7fb;
-          color: #172033;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
 
-        header {
-          background: #111827;
-          color: white;
-          text-align: center;
-          padding: 28px 15px;
-        }
+    header {
+      background: #111827;
+      color: white;
+      padding: 30px 15px;
+      text-align: center;
+    }
 
-        header h1 {
-          font-size: 30px;
-          margin-bottom: 10px;
-        }
+    header h1 {
+      margin: 0 0 10px;
+    }
 
-        header p {
-          color: #b8c5d6;
-        }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
 
-        .container {
-          max-width: 1050px;
-          margin: 40px auto;
-          padding: 20px;
-        }
+    .success {
+      text-align: center;
+      background: #dbeafe;
+      padding: 35px 15px;
+      border-radius: 16px;
+    }
 
-        .success {
-          text-align: center;
-          padding: 40px 20px;
-          border-radius: 18px;
-          background: linear-gradient(135deg, #dbeafe, #eff6ff);
-          margin-bottom: 35px;
-        }
+    .success h2 {
+      color: #15803d;
+      font-size: 32px;
+    }
 
-        .success .check {
-          font-size: 65px;
-          color: #16a34a;
-        }
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 35px 0;
+    }
 
-        .success h2 {
-          font-size: 32px;
-          margin: 15px 0;
-        }
+    .card {
+      flex: 1;
+      min-width: 150px;
+      background: white;
+      text-align: center;
+      padding: 25px 15px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px #00000010;
+    }
 
-        .success p {
-          color: #475569;
-          font-size: 18px;
-        }
+    .card .icon {
+      font-size: 45px;
+    }
 
-        .pipeline {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 15px;
-          flex-wrap: wrap;
-          margin: 40px 0;
-        }
+    .card p {
+      color: #64748b;
+    }
 
-        .stage {
-          flex: 1;
-          min-width: 150px;
-          background: white;
-          padding: 25px 15px;
-          text-align: center;
-          border-radius: 15px;
-          box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-          border: 1px solid #e5eaf1;
-        }
+    .arrow {
+      color: #16a34a;
+      font-size: 26px;
+      font-weight: bold;
+    }
 
-        .stage .icon {
-          font-size: 45px;
-          margin-bottom: 12px;
-        }
+    .info {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-top: 25px;
+    }
 
-        .stage h3 {
-          margin-bottom: 8px;
-        }
+    .info p {
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
 
-        .stage p {
-          color: #64748b;
-          font-size: 14px;
-        }
+    .banner {
+      margin-top: 30px;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      background: #2563eb;
+      border-radius: 50px;
+      font-weight: bold;
+    }
 
-        .arrow {
-          font-size: 28px;
-          color: #16a34a;
-          font-weight: bold;
-        }
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 25px;
+    }
 
-        .info {
-          background: white;
-          padding: 25px;
-          border: 1px solid #e2e8f0;
-          border-radius: 15px;
-          margin-top: 35px;
-        }
+    @media (max-width: 600px) {
+      .pipeline {
+        flex-direction: column;
+      }
 
-        .info h3 {
-          margin-bottom: 20px;
-        }
+      .card {
+        width: 100%;
+      }
 
-        .info p {
-          margin: 13px 0;
-          color: #334155;
-        }
+      .arrow {
+        transform: rotate(90deg);
+      }
 
-        .status {
-          color: #16a34a;
-          font-weight: bold;
-        }
+      .success h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
 
-        .banner {
-          background: #2563eb;
-          color: white;
-          text-align: center;
-          padding: 20px;
-          margin: 30px auto;
-          max-width: 650px;
-          border-radius: 50px;
-          font-size: 17px;
-        }
+<body>
 
-        footer {
-          text-align: center;
-          padding: 25px;
-          color: #64748b;
-        }
+  <header>
+    <h1>🚀 Node.js CI/CD Deployment</h1>
+    <p>GitHub Actions | Docker Hub | AWS EC2</p>
+  </header>
 
-        @media (max-width: 700px) {
-          header h1 {
-            font-size: 23px;
-          }
+  <main class="container">
 
-          .pipeline {
-            flex-direction: column;
-          }
+    <section class="success">
+      <h2>✅ Deployment Successful!</h2>
+      <p>Your application is running on AWS EC2</p>
+    </section>
 
-          .stage {
-            width: 100%;
-          }
+    <section class="pipeline">
 
-          .arrow {
-            transform: rotate(90deg);
-          }
+      <div class="card">
+        <div class="icon">🐙</div>
+        <h3>GitHub</h3>
+        <p>Code Push</p>
+      </div>
 
-          .success h2 {
-            font-size: 25px;
-          }
-        }
-      </style>
-    </head>
+      <div class="arrow">➜</div>
 
-    <body>
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>GitHub Actions</h3>
+        <p>Build & Deploy</p>
+      </div>
 
-      <header>
-        <h1>🚀 Node.js CI/CD Deployment</h1>
-        <p>Powered by GitHub Actions • Docker Hub • AWS EC2</p>
-      </header>
+      <div class="arrow">➜</div>
 
-      <div class="container">
+      <div class="card">
+        <div class="icon">🐳</div>
+        <h3>Docker Hub</h3>
+        <p>Image Push</p>
+      </div>
 
-        <section class="success">
-          <div class="check">✔</div>
-          <h2>Deployment Successful!</h2>
-          <p>Your application is running on AWS EC2</p>
-        </section>
+      <div class="arrow">➜</div>
 
-        <section class="pipeline">
+      <div class="card">
+        <div class="icon">☁️</div>
+        <h3>AWS EC2</h3>
+        <p>Container Running</p>
+      </div>
 
-          <div class="stage">
-            <div class="icon">🐙</div>
-            <h3>GitHub</h3>
-            <p>Code Push</p>
-          </div>
+    </section>
 
-          <div class="arrow">➜</div>
+    <section class="info">
+      <h2>Application Information</h2>
+      <p><strong>Status:</strong> 🟢 Running</p>
+      <p><strong>Application:</strong> Node.js + Express</p>
+      <p><strong>Application Port:</strong> 3000</p>
+      <p><strong>Automation:</strong> GitHub Actions</p>
+      <p><strong>Container:</strong> Docker</p>
+      <p><strong>Registry:</strong> Docker Hub</p>
+      <p><strong>Infrastructure:</strong> AWS EC2</p>
+    </section>
 
-         
+    <div class="banner">
+      ❤️ Hello World! Deployed by GitHub Actions 🚀
+    </div>
+
+  </main>
+
+  <footer>
+    Node1 Project | Automated CI/CD Pipeline
+  </footer>
+
+</body>
+</html>
+  `);
+});
+
+app.listen(port, '0.0.0.0', () => {
+  console.log(`Node1 application running on port ${port}`);
+});
