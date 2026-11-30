@@ -4,8 +4,8 @@ const port = 3000
 
 app.get('/', (req, res) => {
   res.send(`
-    <h1>Online Batch - Node js CICD</h1>
-    <h1>Version = 3.0.0</h1>
+    <h1> hello world deployed by gitaction-dockerhud-ec2 instance</h1>
+    
   `)
 })
 
