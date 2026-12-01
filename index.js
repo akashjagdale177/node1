@@ -194,7 +194,7 @@ app.get('/', (req, res) => {
     </section>
 
     <div class="banner">
-      ❤️ Hello World! Deployed by GitHub Actions 🚀
+      ❤️ Hello World! Deployed by GitHub Actions. 🚀
     </div>
 
   </main>
